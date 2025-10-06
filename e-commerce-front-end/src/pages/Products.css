@@ -1,0 +1,17 @@
+.products-container {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.products-container h1 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 0 50px;
+}
