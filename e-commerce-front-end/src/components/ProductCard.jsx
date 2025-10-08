@@ -1,12 +1,31 @@
+import React, { useState } from "react";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../redux/cartSlice";
 import "./ProductCard.css";
 
 export default function ProductCard({ product }) {
+  const dispatch = useDispatch();
+  const [added, setAdded] = useState(false);
+  
+  const handleAddToCart = () => {
+    dispatch(addToCart(product));
+    setAdded(true);
+
+    // Reset the button back to "Add to Cart" after 2 seconds
+    setTimeout(() => setAdded(false), 2000);
+  };
+
   return (
     <div className="product-card">
-      <img src={product.image} alt={product.name} className="product-image" />
-      <h3 className="product-name">{product.name}</h3>
+      <img src={product.image} alt={product.title} className="product-image" />
+      <h3 className="product-name">{product.title}</h3>
       <p className="product-price">${product.price}</p>
-      <button className="add-to-cart-btn">Add to Cart</button>
+      <button
+        className={`add-cart-btn ${added ? "added" : ""}`}
+        onClick={handleAddToCart}
+      >
+        {added ? "Added to Cart ✅" : "Add to Cart"}
+      </button>{" "}
     </div>
   );
 }

@@ -1,13 +1,16 @@
+import React, { useEffect, useState } from "react";
 import "./Products.css";
 import ProductCard from "../components/ProductCard";
 
 function Products() {
-  const products = [
-    { id: 1, name: "Smartphone", price: 799, image: "https://via.placeholder.com/200" },
-    { id: 2, name: "Headphones", price: 199, image: "https://via.placeholder.com/200" },
-    { id: 3, name: "Sneakers", price: 99, image: "https://via.placeholder.com/200" },
-    { id: 4, name: "Wrist Watch", price: 149, image: "https://via.placeholder.com/200" },
-  ];
+  const [products, setProducts] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/products")
+      .then((res) => res.json())
+      .then((data) => setProducts(data))
+      .catch((err) => console.error("Error fetching products:", err));
+  }, []);
 
   return (
     <div className="products-container">
