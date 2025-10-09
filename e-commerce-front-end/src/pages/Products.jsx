@@ -14,7 +14,7 @@ function Products() {
 
   return (
     <div className="products-container">
-      <h1>🛍️ Our Products</h1>
+      <h1>Our Products</h1>
       <div className="product-grid">
         {products.map((p) => (
           <ProductCard key={p.id} product={p} />
